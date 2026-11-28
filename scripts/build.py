@@ -119,7 +119,7 @@ def topbar(t, lang, prefix, home_href, anchors=True):
         items += f'<a href="{prefix}{folder or "./"}" hreflang="{hl}" lang="{hl}"{cur}>{e(native)}<small lang="en">{e(english)}</small></a>'
     return f'''<a class="skip" href="#content">{e(t["skip"])}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{home_href}"><img src="{prefix}assets/site/logo-96.webp" alt="" width="40" height="40"><span>HUMILDADEVER <b>STUDIO</b></span></a>
+<a class="brand" href="{home_href}"><img src="{prefix}assets/site/logotipo-oficial.jpg" alt="" width="40" height="40"><span>HUMILDADEVER <b>STUDIO</b></span></a>
 {nav}
 <details class="lang"><summary aria-label="{e(t["lang_label"])}: {e(lang[3])}">{GLOBE}<span>{e(lang[3])}</span></summary><div class="lang-panel">{items}</div></details>
 <a class="btn btn-play" href="{PLAY}" rel="noopener" target="_blank">{PLAYICON}<span>{e(t["play_short"])}</span></a>
@@ -133,7 +133,7 @@ def footer(t, lang, prefix):
     langs = ''.join(f'<li><a href="{prefix}{folder or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=\"true\"" if c == code else ""}>{e(native)}</a></li>'
                     for c, folder, hl, native, *_ in LANGS)
     return f'''<footer class="foot"><div class="wrap">
-<div class="foot-top"><a class="brand" href="{prefix}{lang[1] or './'}"><img src="{prefix}assets/site/logo-96.webp" alt="" width="40" height="40" loading="lazy"><span>HUMILDADEVER <b>STUDIO</b></span></a><p>{e(t["footer_tagline"])}</p></div>
+<div class="foot-top"><a class="brand" href="{prefix}{lang[1] or './'}"><img src="{prefix}assets/site/logotipo-oficial.jpg" alt="" width="40" height="40" loading="lazy"><span>HUMILDADEVER <b>STUDIO</b></span></a><p>{e(t["footer_tagline"])}</p></div>
 <nav class="foot-links" aria-label="Legal"><a href="{prefix}jogo-privacidade.html{a}">{e(t["legal_game_privacy"])}</a><a href="{prefix}jogo-termos.html{a}">{e(t["legal_terms"])}</a><a href="{prefix}privacidade.html{a}">{e(t["legal_site_privacy"])}</a><a href="{YOUTUBE}" rel="noopener" target="_blank">YouTube</a><a href="{TIKTOK}" rel="noopener" target="_blank">TikTok</a></nav>
 <div><h2>{e(t["footer_langs"])}</h2><ul class="foot-langs">{langs}</ul></div>
 <p>© 2026 Humildadever Studio · Portugal</p>
@@ -226,10 +226,9 @@ def home(t, lang):
 </div></section>
 
 <section class="section" id="studio"><div class="wrap">
-<div class="studio"><div class="studio-intro"><img src="{prefix}assets/logotipo-192.webp" alt="" width="96" height="96" loading="lazy"><h2>{e(t["studio_h"])}</h2><p>{e(t["studio_p"])}</p></div>
+<div class="studio"><div class="studio-intro"><img src="{prefix}assets/site/logotipo-oficial.jpg" alt="" width="96" height="96" loading="lazy"><h2>{e(t["studio_h"])}</h2><p>{e(t["studio_p"])}</p></div>
 <div><h3 class="fam-title">{e(t["projects_h"])}</h3><ul class="cards">
 <li><span class="meta">{e(p[0][1])}</span><h3>{e(p[0][0])}</h3><p>{e(p[0][2])}</p><a href="{PLAY}" rel="noopener" target="_blank">{e(p[0][3])}</a></li>
-<li><span class="meta">{e(p[1][1])}</span><h3>{e(p[1][0])}{pt_only}</h3><p>{e(p[1][2])}</p><a href="{prefix}academia-cursos.html" hreflang="pt-PT">{e(p[1][3])}</a></li>
 <li><span class="meta">{e(p[2][1])}</span><h3>{e(p[2][0])}{pt_only}</h3><p>{e(p[2][2])}</p><a href="{prefix}universe.html" hreflang="pt-PT">{e(p[2][3])}</a></li>
 </ul>
 <h3 class="fam-title" id="news">{e(t["news_h"])}</h3><ul class="news">'''
